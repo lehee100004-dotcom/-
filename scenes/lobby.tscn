@@ -1,0 +1,255 @@
+[gd_scene load_steps=2 format=3 uid="uid://cg8rdyq8s8f7a"]
+
+[ext_resource type="Script" path="res://scripts/lobby.gd" id="1_lobby"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="TitlePanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TitlePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -100.0
+offset_right = 250.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "Vampire Survivors Clone"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayBtn" type="Button" parent="TitlePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="SetupPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="SetupPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "Game Setup"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharSection" type="Control" parent="SetupPanel"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 80.0
+offset_right = 350.0
+offset_bottom = -120.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SetupPanel/CharSection"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "1. Choose Character"
+horizontal_alignment = 1
+
+[node name="KnightBtn" type="Button" parent="SetupPanel/CharSection"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Knight (Melee)"
+
+[node name="WizardBtn" type="Button" parent="SetupPanel/CharSection"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 10.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Wizard (Ranged)"
+
+[node name="MapSection" type="Control" parent="SetupPanel"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = 80.0
+offset_right = 150.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SetupPanel/MapSection"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "2. Choose Map"
+horizontal_alignment = 1
+
+[node name="GrasslandsBtn" type="Button" parent="SetupPanel/MapSection"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -90.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Grasslands (Easy)"
+
+[node name="DesertBtn" type="Button" parent="SetupPanel/MapSection"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Desert (Medium)"
+
+[node name="VolcanoBtn" type="Button" parent="SetupPanel/MapSection"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 40.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Volcano (Hard)"
+
+[node name="ModeSection" type="Control" parent="SetupPanel"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = 80.0
+offset_right = -50.0
+offset_bottom = -120.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SetupPanel/ModeSection"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "3. Mode & Difficulty"
+horizontal_alignment = 1
+
+[node name="EasyBtn" type="Button" parent="SetupPanel/ModeSection"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 100.0
+offset_right = 90.0
+text = "Easy"
+
+[node name="NormalBtn" type="Button" parent="SetupPanel/ModeSection"]
+layout_mode = 1
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 180.0
+text = "Normal"
+
+[node name="HardBtn" type="Button" parent="SetupPanel/ModeSection"]
+layout_mode = 1
+offset_left = 190.0
+offset_top = 100.0
+offset_right = 270.0
+text = "Hard"
+
+[node name="SurvivalBtn" type="Button" parent="SetupPanel/ModeSection"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 170.0
+offset_right = 135.0
+text = "Survival (30m)"
+
+[node name="InfiniteBtn" type="Button" parent="SetupPanel/ModeSection"]
+layout_mode = 1
+offset_left = 145.0
+offset_top = 170.0
+offset_right = 270.0
+text = "Infinite Mode"
+
+[node name="StartBtn" type="Button" parent="SetupPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -90.0
+offset_right = 150.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "Start Game"

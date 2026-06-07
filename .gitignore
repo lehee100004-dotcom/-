@@ -1,0 +1,16 @@
+# Godot 4 project .gitignore file
+
+# Godot-specific files
+.godot/
+*.translation
+
+# Mono-specific files (if used)
+.mono/
+data_*/
+*.csproj
+*.sln
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
