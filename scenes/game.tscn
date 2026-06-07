@@ -113,7 +113,7 @@ offset_right = 200.0
 offset_bottom = 160.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 36
-text = "LEVEL UP"
+text = "레벨 업"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -131,7 +131,7 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
-text = "Upgrade 1"
+text = "선택지 1"
 
 [node name="Card2" type="Button" parent="GameUI/LevelUpPanel"]
 layout_mode = 1
@@ -147,7 +147,7 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
-text = "Upgrade 2"
+text = "선택지 2"
 
 [node name="Card3" type="Button" parent="GameUI/LevelUpPanel"]
 layout_mode = 1
@@ -163,7 +163,7 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
-text = "Upgrade 3"
+text = "선택지 3"
 
 [node name="GameOverPanel" type="Panel" parent="GameUI"]
 visible = false
@@ -188,7 +188,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
-text = "GAME OVER"
+text = "게임 오버"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -206,7 +206,7 @@ offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
-text = "Restart"
+text = "다시 시작"
 
 [node name="MenuBtn" type="Button" parent="GameUI/GameOverPanel"]
 layout_mode = 1
@@ -222,7 +222,7 @@ offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
-text = "Main Menu"
+text = "메인 메뉴"
 
 [node name="VictoryPanel" type="Panel" parent="GameUI"]
 visible = false
@@ -247,7 +247,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
 theme_override_font_sizes/font_size = 48
-text = "VICTORY!"
+text = "승리!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -265,4 +265,4 @@ offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
-text = "Main Menu"
+text = "메인 메뉴"

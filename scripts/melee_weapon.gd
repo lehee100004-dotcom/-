@@ -5,7 +5,7 @@ var blades: Array = []
 var current_angle: float = 0.0
 
 func _ready():
-	weapon_name = "Holy Orbit Sword"
+	weapon_name = "성스러운 회전 검"
 	base_damage = 15.0
 	base_cooldown = 1.0 # Continuous anyway
 	base_speed = 3.0 # Angular speed (rad/sec)

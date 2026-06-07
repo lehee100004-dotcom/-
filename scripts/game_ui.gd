@@ -111,11 +111,11 @@ func _process(_delta):
 		var weapon = player.active_weapon
 		if weapon and "max_ammo" in weapon:
 			if weapon.is_reloading:
-				ammo_label.text = "RELOADING..."
+				ammo_label.text = "재장전 중..."
 				var pulse = 0.5 + sin(Time.get_ticks_msec() * 0.01) * 0.5
 				ammo_label.add_theme_color_override("font_color", Color(1.0, 0.3, 0.3, pulse))
 			else:
-				ammo_label.text = "Ammo: %d / %d" % [weapon.current_ammo, weapon.max_ammo]
+				ammo_label.text = "탄약: %d / %d" % [weapon.current_ammo, weapon.max_ammo]
 				ammo_label.add_theme_color_override("font_color", Color.WHITE)
 			ammo_label.show()
 		else:

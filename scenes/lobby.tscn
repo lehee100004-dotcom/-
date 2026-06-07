@@ -33,7 +33,7 @@ offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 36
-text = "Vampire Survivors Clone"
+text = "뱀파이어 서바이벌 클론"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -51,7 +51,7 @@ offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
-text = "Play"
+text = "게임 시작"
 
 [node name="SetupPanel" type="Panel" parent="."]
 visible = false
@@ -73,7 +73,7 @@ offset_right = 200.0
 offset_bottom = 60.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 28
-text = "Game Setup"
+text = "게임 설정"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -94,7 +94,7 @@ anchor_right = 1.0
 offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 20
-text = "1. Choose Character"
+text = "1. 캐릭터 선택"
 horizontal_alignment = 1
 
 [node name="KnightBtn" type="Button" parent="SetupPanel/CharSection"]
@@ -107,7 +107,7 @@ offset_top = -60.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Knight (Melee)"
+text = "기사 (근접)"
 
 [node name="WizardBtn" type="Button" parent="SetupPanel/CharSection"]
 layout_mode = 1
@@ -119,7 +119,7 @@ offset_top = 10.0
 offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Wizard (Ranged)"
+text = "마법사 (원거리)"
 
 [node name="MapSection" type="Control" parent="SetupPanel"]
 layout_mode = 1
@@ -141,7 +141,7 @@ anchor_right = 1.0
 offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 20
-text = "2. Choose Map"
+text = "2. 맵 선택"
 horizontal_alignment = 1
 
 [node name="GrasslandsBtn" type="Button" parent="SetupPanel/MapSection"]
@@ -154,7 +154,7 @@ offset_top = -90.0
 offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Grasslands (Easy)"
+text = "초원 (쉬움)"
 
 [node name="DesertBtn" type="Button" parent="SetupPanel/MapSection"]
 layout_mode = 1
@@ -166,7 +166,7 @@ offset_top = -25.0
 offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Desert (Medium)"
+text = "사막 (보통)"
 
 [node name="VolcanoBtn" type="Button" parent="SetupPanel/MapSection"]
 layout_mode = 1
@@ -178,7 +178,7 @@ offset_top = 40.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Volcano (Hard)"
+text = "화산 (어려움)"
 
 [node name="ModeSection" type="Control" parent="SetupPanel"]
 layout_mode = 1
@@ -200,7 +200,7 @@ anchor_right = 1.0
 offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 20
-text = "3. Mode & Difficulty"
+text = "3. 모드 & 난이도"
 horizontal_alignment = 1
 
 [node name="EasyBtn" type="Button" parent="SetupPanel/ModeSection"]
@@ -208,35 +208,35 @@ layout_mode = 1
 offset_left = 10.0
 offset_top = 100.0
 offset_right = 90.0
-text = "Easy"
+text = "쉬움"
 
 [node name="NormalBtn" type="Button" parent="SetupPanel/ModeSection"]
 layout_mode = 1
 offset_left = 100.0
 offset_top = 100.0
 offset_right = 180.0
-text = "Normal"
+text = "보통"
 
 [node name="HardBtn" type="Button" parent="SetupPanel/ModeSection"]
 layout_mode = 1
 offset_left = 190.0
 offset_top = 100.0
 offset_right = 270.0
-text = "Hard"
+text = "어려움"
 
 [node name="SurvivalBtn" type="Button" parent="SetupPanel/ModeSection"]
 layout_mode = 1
 offset_left = 10.0
 offset_top = 170.0
 offset_right = 135.0
-text = "Survival (30m)"
+text = "서바이벌 (30분)"
 
 [node name="InfiniteBtn" type="Button" parent="SetupPanel/ModeSection"]
 layout_mode = 1
 offset_left = 145.0
 offset_top = 170.0
 offset_right = 270.0
-text = "Infinite Mode"
+text = "무한 모드"
 
 [node name="StartBtn" type="Button" parent="SetupPanel"]
 layout_mode = 1
@@ -252,4 +252,4 @@ offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 22
-text = "Start Game"
+text = "전투 시작"

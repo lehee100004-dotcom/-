@@ -16,14 +16,14 @@ var max_survival_time: float = 1800.0 # 30 mins (1800s)
 # Character presets
 var character_presets = {
 	"knight": {
-		"name": "Knight",
+		"name": "기사 (Knight)",
 		"max_health": 150.0,
 		"speed": 250.0,
 		"color": Color.RED,
 		"description": "높은 체력과 함께 주변을 도는 회전 검(Melee)을 사용하는 전사"
 	},
 	"wizard": {
-		"name": "Wizard",
+		"name": "마법사 (Wizard)",
 		"max_health": 80.0,
 		"speed": 300.0,
 		"color": Color.CYAN,

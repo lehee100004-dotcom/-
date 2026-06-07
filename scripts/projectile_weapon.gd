@@ -14,7 +14,7 @@ var click_cooldown: float = 0.3
 var click_cooldown_timer: float = 0.0
 
 func _ready():
-	weapon_name = "Magic Pistol"
+	weapon_name = "마법의 총"
 	base_damage = 12.0
 	base_cooldown = 1.2
 	base_speed = 450.0
