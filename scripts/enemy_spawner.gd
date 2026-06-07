@@ -58,6 +58,10 @@ var wave_tiers = [
 
 var current_tier_index: int = 0
 
+var boss_spawned_states = [false, false, false, false, false, false]
+var final_boss_node: CharacterBody2D = null
+var final_boss_spawned: bool = false
+
 func _ready():
 	var players = get_tree().get_nodes_in_group("Player")
 	if players.size() > 0:
@@ -76,9 +80,24 @@ func _process(delta):
 
 	# Increment global timer
 	Global.survival_time += delta
-	if not Global.infinite_mode and Global.survival_time >= Global.max_survival_time:
-		Global.trigger_victory()
-		return
+	
+	# Check for boss spawning (Tiers 1 to 6 every 300s, Tier 6 at 1750s)
+	for i in range(1, 7):
+		var spawn_time_trigger = i * 300.0
+		if i == 6:
+			spawn_time_trigger = 1750.0
+			
+		if Global.survival_time >= spawn_time_trigger and not boss_spawned_states[i - 1]:
+			spawn_boss(i)
+			
+	# Victory conditions
+	if not Global.infinite_mode:
+		if Global.survival_time >= 1750.0:
+			if final_boss_spawned and not is_instance_valid(final_boss_node):
+				Global.trigger_victory()
+				return
+		if Global.survival_time >= Global.max_survival_time and not final_boss_spawned:
+			spawn_boss(6)
 
 	# Update current wave tier
 	update_wave_tier()
@@ -193,3 +212,132 @@ func spawn_obstacles():
 			obs.add_child(col)
 			
 			get_parent().call_deferred("add_child", obs)
+
+func spawn_boss(tier: int):
+	if tier < 1 or tier > 6:
+		return
+		
+	boss_spawned_states[tier - 1] = true
+	if tier == 6:
+		final_boss_spawned = true
+		
+	var map_name = Global.selected_map
+	var b_name = ""
+	var b_color = Color.MAGENTA
+	var b_hp = 500.0 * tier
+	var b_speed = 80.0 + (tier * 5.0)
+	var b_damage = 15.0 + (tier * 4.0)
+	var b_xp = 500 * tier
+	
+	if map_name == "grasslands":
+		match tier:
+			1:
+				b_name = "킹 슬라임 (King Slime)"
+				b_color = Color.CORNFLOWER_BLUE
+				b_hp = 400.0
+			2:
+				b_name = "거대 고블린 도적 (Giant Goblin)"
+				b_color = Color.DARK_GREEN
+				b_hp = 900.0
+			3:
+				b_name = "숲의 고대 정령 (Treant)"
+				b_color = Color.DARK_OLIVE_GREEN
+				b_hp = 1600.0
+			4:
+				b_name = "알파 울프 (Alpha Wolf)"
+				b_color = Color.SLATE_GRAY
+				b_hp = 2500.0
+			5:
+				b_name = "고르곤 (Gorgon)"
+				b_color = Color.DARK_SLATE_BLUE
+				b_hp = 4000.0
+			6:
+				b_name = "초원의 키메라 (Chimera)"
+				b_color = Color.DARK_MAGENTA
+				b_hp = 7000.0
+	elif map_name == "desert":
+		match tier:
+			1:
+				b_name = "거대 선인장 (Cactus King)"
+				b_color = Color.YELLOW_GREEN
+				b_hp = 500.0
+			2:
+				b_name = "모래 벌레 (Sand Worm)"
+				b_color = Color.BURLYWOOD
+				b_hp = 1100.0
+			3:
+				b_name = "아누비스 미라 (Anubis Mummy)"
+				b_color = Color.DARK_GOLDENROD
+				b_hp = 1800.0
+			4:
+				b_name = "사막의 스핑크스 (Sphinx)"
+				b_color = Color.GOLD
+				b_hp = 2800.0
+			5:
+				b_name = "갈고리 전갈 왕 (Scorpion King)"
+				b_color = Color.DARK_RED
+				b_hp = 4500.0
+			6:
+				b_name = "모래 불꽃 이프리트 (Efreet)"
+				b_color = Color.ORANGE_RED
+				b_hp = 8000.0
+	else:
+		match tier:
+			1:
+				b_name = "마그마 큐브 (Magma Cube)"
+				b_color = Color.ORANGE
+				b_hp = 600.0
+			2:
+				b_name = "용암 바실리스크 (Basilisk)"
+				b_color = Color.CRIMSON
+				b_hp = 1300.0
+			3:
+				b_name = "화염 정령 (Fire Elemental)"
+				b_color = Color.RED
+				b_hp = 2100.0
+			4:
+				b_name = "지옥 벌레 (Infernal Wyrm)"
+				b_color = Color.DARK_ORANGE
+				b_hp = 3200.0
+			5:
+				b_name = "심연의 악마 장군 (Demon General)"
+				b_color = Color.PURPLE
+				b_hp = 5000.0
+			6:
+				b_name = "화산룡 로드 (Dragon Lord)"
+				b_color = Color.BLACK
+				b_hp = 10000.0
+
+	var map_mult = Global.map_presets[Global.selected_map]["difficulty_multiplier"]
+	var diff_mult = Global.difficulty_multipliers[Global.selected_difficulty]
+	var total_mult = map_mult * diff_mult
+	
+	b_hp *= total_mult
+	b_damage *= total_mult
+
+	var angle = randf_range(0.0, PI * 2.0)
+	var spawn_pos = player.global_position + Vector2(cos(angle), sin(angle)) * 500.0
+	
+	var enemy_script = load("res://scripts/enemy.gd")
+	if enemy_script:
+		var enemy = CharacterBody2D.new()
+		enemy.set_script(enemy_script)
+		enemy.name = "Boss_" + str(tier)
+		
+		enemy.is_boss = true
+		enemy.boss_name = b_name
+		enemy.boss_tier = tier
+		enemy.map_type = map_name
+		enemy.max_hp = b_hp
+		enemy.speed = b_speed
+		enemy.damage = b_damage
+		enemy.xp_reward = b_xp
+		enemy.enemy_color = b_color
+		
+		enemy.global_position = spawn_pos
+		
+		if tier == 6:
+			final_boss_node = enemy
+			
+		get_parent().call_deferred("add_child", enemy)
+		print("Spawned Boss Tier ", tier, ": ", b_name)
