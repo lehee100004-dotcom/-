@@ -70,8 +70,8 @@ func _ready():
 		ammo_label.offset_bottom = 70
 		
 		ammo_label.add_theme_font_size_override("font_size", 20)
-		ammo_label.horizontal_alignment = 2 # Right
-		ammo_label.vertical_alignment = 1 # Center
+		ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		ammo_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		ammo_label.add_theme_color_override("font_outline_color", Color.BLACK)
 		ammo_label.add_theme_constant_override("outline_size", 4)
 		ammo_label.hide()
